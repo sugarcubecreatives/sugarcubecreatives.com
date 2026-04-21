@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugarcube Creatives — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #FF6EB4;
+      --pink-dark: #e8559e;
+      --pink-light: #FFB3D9;
+      --bg: #0d0d0d;
+      --white: #ffffff;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Radial glow */
+    .glow {
+      position: fixed;
+      width: 650px; height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,110,180,0.13) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: glowPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.7; transform: translate(-50%,-50%) scale(1); }
+      50%       { opacity: 1;   transform: translate(-50%,-50%) scale(1.12); }
+    }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.15s forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Spinning Cube */
+    .cube-wrapper {
+      width: 100px; height: 100px;
+      perspective: 320px;
+      margin-bottom: 40px;
+    }
+    .cube {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateCube 5s linear infinite;
+    }
+    @keyframes rotateCube {
+      from { transform: rotateX(22deg) rotateY(0deg); }
+      to   { transform: rotateX(22deg) rotateY(360deg); }
+    }
+    .cube-face {
+      position: absolute;
+      width: 100px; height: 100px;
+      background: transparent;
+      border: 6.5px solid var(--pink);
+      border-radius: 14px;
+    }
+    .face-front  { transform: translateZ(50px); }
+    .face-back   { transform: rotateY(180deg) translateZ(50px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(50px); }
+    .face-right  { transform: rotateY(90deg) translateZ(50px); }
+    .face-top    { transform: rotateX(90deg) translateZ(50px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+    /* Wordmark */
+    .wordmark {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-align: center;
+    }
+    .wordmark .highlight {
+      color: var(--pink);
+    }
+
+    .sub {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      text-align: center;
+    }
+
+    /* Divider */
+    .divider {
+      margin-top: 38px;
+      width: 36px; height: 1.5px;
+      background: var(--pink);
+      opacity: 0.35;
+      border-radius: 2px;
+    }
+
+    /* Message */
+    .message {
+      margin-top: 26px;
+      text-align: center;
+      max-width: 340px;
+      padding: 0 20px;
+    }
+    .message p {
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.4);
+    }
+    .message a {
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: 400;
+      transition: opacity 0.2s;
+    }
+    .message a:hover { opacity: 0.7; }
+
+    /* Corners */
+    .corner { position: fixed; width: 26px; height: 26px; opacity: 0.15; }
+    .corner-tl { top: 20px; left: 20px; border-top: 1.5px solid var(--pink); border-left: 1.5px solid var(--pink); }
+    .corner-tr { top: 20px; right: 20px; border-top: 1.5px solid var(--pink); border-right: 1.5px solid var(--pink); }
+    .corner-bl { bottom: 20px; left: 20px; border-bottom: 1.5px solid var(--pink); border-left: 1.5px solid var(--pink); }
+    .corner-br { bottom: 20px; right: 20px; border-bottom: 1.5px solid var(--pink); border-right: 1.5px solid var(--pink); }
+  </style>
+</head>
+<body>
+
+  <div class="glow"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="stage">
+
+    <!-- Spinning cube -->
+    <div class="cube-wrapper">
+      <div class="cube">
+        <div class="cube-face face-front"></div>
+        <div class="cube-face face-back"></div>
+        <div class="cube-face face-left"></div>
+        <div class="cube-face face-right"></div>
+        <div class="cube-face face-top"></div>
+        <div class="cube-face face-bottom"></div>
+      </div>
+    </div>
+
+    <!-- Wordmark -->
+    <div class="wordmark">sugar<span class="highlight">cube</span></div>
+    <div class="sub">Creatives</div>
+
+    <div class="divider"></div>
+
+    <div class="message">
+      <p>
+        Something exciting is on its way.<br/>
+        We're currently working on our new website.<br/><br/>
+        In the meantime, say hello at<br/>
+        <a href="mailto:contact@sugarcubecreatives.com">contact@sugarcubecreatives.com</a>
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>
